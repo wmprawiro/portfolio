@@ -91,14 +91,13 @@ export default function RootLayout({
               name: "Wahyu Maulana Prawiro",
               url: "https://wmprawiro.dev",
               jobTitle: "Product Engineer",
-              email: "work@wmprawiro.dev",
+              email: "wmprawiro@outlook.com",
               description:
                 "Product Engineer specializing in system analysis, end-to-end SDLC, and scalable architectures with strong experience in the fintech sector.",
               sameAs: [
                 "https://twitter.com/wmprawiro",
                 "https://linkedin.com/in/wmprawiro",
                 "https://github.com/wmprawiro",
-                "https://figma.com/@wmprawiro",
               ],
             }),
           }}

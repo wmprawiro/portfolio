@@ -5,7 +5,6 @@ import {
   Twitter,
   Linkedin,
   Github,
-  Figma,
   Copy,
   CopyCheck,
 } from "lucide-react";
@@ -19,13 +18,13 @@ function CopyEmail() {
       <span
         className={`${TYPOGRAPHY.monoSmall} text-neutral-500 leading-relaxed pr-2`}
       >
-        <ScrambleText text="WORK@WMPRAWIRO.DEV" />
+        <ScrambleText text="WMPRAWIRO@OUTLOOK.COM" />
       </span>
       <button
         type="button"
         className="bg-transparent border-none p-0 cursor-pointer text-neutral-500 hover:text-white transition-colors"
         onClick={() => {
-          navigator.clipboard.writeText("work@wmprawiro.dev");
+          navigator.clipboard.writeText("wmprawiro@outlook.com");
           setCopied(true);
           setTimeout(() => setCopied(false), 1500);
         }}
@@ -50,7 +49,6 @@ const socialLinks = [
     label: "Visit my LinkedIn profile",
   },
   { name: "GITHUB", href: "https://github.com/wmprawiro", icon: Github, label: "Visit my GitHub profile" },
-  { name: "FIGMA", href: "https://figma.com/@wmprawiro", icon: Figma, label: "Visit my Figma profile" },
 ];
 
 export function SidebarBio() {

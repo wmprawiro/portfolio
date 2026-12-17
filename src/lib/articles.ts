@@ -10,6 +10,105 @@ export interface Article {
 
 export const articles: Article[] = [
   {
+    id: "4",
+    title: "What We Updated on Ugame.id: Safer Orders, Multi-Region Catalog, and Freebies",
+    slug: "ugame-updates-reliability-catalog-freebies",
+    date: "December 17, 2026",
+    isoDate: "2026-12-17",
+    summary: "A look at our recent updates on Ugame.id, from preventing double orders and bad refunds to launching the Freebies page and multi-region game packages.",
+    content: `
+<p>Running a live game top-up site like <strong>Ugame.id</strong> means the real work starts after launch. Over the past few months, we shipped more than a dozen updates to make the platform faster, safer for payments, and easier to browse.</p>
+<p>Here is a summary of the biggest updates we made to Ugame.id and why each change mattered.</p>
+
+<h3 class="text-white mt-8 mb-2 uppercase tracking-wider">1. Safer Orders, Retries, and Auto-Refunds</h3>
+<p>In a top-up system, a timeout during fulfillment can cost real money. If a supplier API is slow and your server blindly retries a <code>POST /order</code>, you can pay for the same order twice.</p>
+<p>We hardened our fulfillment flow with three strict checks:</p>
+<ul class="list-disc pl-5 mt-2 space-y-2 mb-4">
+  <li><strong>Check status before retry:</strong> Before sending a retry, the worker calls <code>queryStatus</code> on the supplier first. It only retries if the order truly failed or does not exist.</li>
+  <li><strong>Check status before auto-refund:</strong> Our cron job checks the supplier one last time before refunding a buyer, so we never refund an order that just succeeded.</li>
+  <li><strong>Fallback for missing voucher codes:</strong> If a VCGamers webhook says success without a serial number (SN), our server calls the Order Status API right away to grab the voucher code before emailing the buyer.</li>
+</ul>
+<p>We also fixed Duitku payment inquiries so failed checkouts close right away instead of getting stuck as pending, and improved Telegram alert retries for VPS servers without IPv6.</p>
+
+<h3 class="text-white mt-8 mb-2 uppercase tracking-wider">2. Multi-Region Catalog Tabs</h3>
+<p>As we added more suppliers like VCGamers alongside Digiflazz, some games ended up with messy duplicate entries for Global and local packages.</p>
+<p>We rebuilt how game cards show packages. Now, regional packages (like Global and Indonesia) live as clean tabs inside the same game card, with shorter package names and no duplicate items.</p>
+
+<h3 class="text-white mt-8 mb-2 uppercase tracking-wider">3. New Freebies Page (/free) and Email Alerts</h3>
+<p>To give gamers a reason to come back even when they are not buying top-ups, we launched a new <strong>Freebies page (<code>/free</code>)</strong> that tracks free games and deals, complete with email subscriptions and an updated privacy policy.</p>
+
+<h3 class="text-white mt-8 mb-2 uppercase tracking-wider">4. Frontend Cleanup, Security, and SEO</h3>
+<p>Under the hood, we also cleaned up a lot of technical debt so future updates stay fast:</p>
+<ul class="list-disc pl-5 mt-2 space-y-2 mb-4">
+  <li><strong>Tailwind v4 and Design System refactor:</strong> Upgraded to Tailwind v4, merged messy CSS files, and removed dead code.</li>
+  <li><strong>Security fixes:</strong> Completed a full security and reliability audit across the backend.</li>
+  <li><strong>SEO and pricing updates:</strong> Fixed canonical tags in <code>&lt;head&gt;</code> for Google Search Console and adjusted key package prices to stay competitive after payment fees.</li>
+</ul>
+
+<p class="mt-8 pt-8 border-t border-neutral-900">Building a real product is mostly steady, practical improvements. Each fix here came from real orders, real edge cases, and real user feedback on Ugame.id.</p>
+    `
+  },
+  {
+    id: "6",
+    title: "Building a Roblox Game Like a Software Engineer",
+    slug: "building-roblox-game-like-software-engineer",
+    date: "December 16, 2026",
+    isoDate: "2026-12-16",
+    summary: "What happens when you bring strict types, GitHub CI, and mobile layout discipline into building a 3D Roblox runner game called Breach Run.",
+    content: `
+<p>Most of my work is in web development and fintech. Recently, I wanted to try something completely different and started building a 3D Roblox runner game called <strong>Breach Run</strong> in Luau.</p>
+<p>Even though it is a game, I treated it like a real software project. Bringing normal engineering habits into Roblox Studio saved me from a lot of painful bugs.</p>
+
+<h3 class="text-white mt-8 mb-2 uppercase tracking-wider">1. Strict Types and CI Checks in Luau</h3>
+<p>Game scripts get messy fast when you keep adding movement, items, and UI logic. To keep things clean, I enabled strict type checking with Luau's New Type Solver and wired it into GitHub Actions.</p>
+<p>Every push runs a type check automatically. Catching a wrong variable type in CI is much faster than finding it ten minutes later while playtesting.</p>
+
+<h3 class="text-white mt-8 mb-2 uppercase tracking-wider">2. Respect Mobile Safe Areas</h3>
+<p>Most Roblox players are on phones, not desktops. Early on, our loading screen and HUD buttons either got cut off by the phone notch or left ugly empty gaps on the sides.</p>
+<p>Fixing this took a few careful changes:</p>
+<ul class="list-disc pl-5 mt-2 space-y-2 mb-4">
+  <li>Use <code>ScreenInsets.None</code> on fullscreen elements like the loading screen and runner VFX.</li>
+  <li>Align HUD buttons with Roblox's built-in <code>DeviceSafeInsets</code> so they stay easy to tap on any phone.</li>
+  <li>Keep icons simple and readable on small screens.</li>
+</ul>
+
+<h3 class="text-white mt-8 mb-2 uppercase tracking-wider">3. Focus on Game Feel</h3>
+<p>A runner game only feels good if the movement reacts to what the player does. Instead of only changing numbers, I spent time adding small details: procedural slide and jump animations, landing dust, speedlines, and faster sector speeds as the run goes on.</p>
+
+<p class="mt-8 pt-8 border-t border-neutral-900">Good engineering habits work anywhere, even in game development. Version control, strict types, and clean UI rules let you move fast without breaking the game every time you add a new feature.</p>
+    `
+  },
+  {
+    id: "5",
+    title: "Fixing Docker Build Crashes for an ARM VPS",
+    slug: "fixing-docker-builds-arm-vps",
+    date: "December 12, 2026",
+    isoDate: "2026-12-12",
+    summary: "How we fixed QEMU illegal instruction errors when building Next.js Docker images for an ARM VPS by switching to Debian Bookworm and native ARM GitHub runners.",
+    content: `
+<p>ARM servers are great because they are cheap and fast. However, building Docker images for an ARM VPS from a standard x86 GitHub Actions runner can cause weird crashes.</p>
+<p>When setting up CI/CD for <strong>ende.digital</strong>, our Next.js Docker build kept failing with an <code>illegal instruction</code> error under QEMU. Here is how we fixed it and made our deploys much faster.</p>
+
+<h3 class="text-white mt-8 mb-2 uppercase tracking-wider">1. Switch from Alpine to Bookworm Slim</h3>
+<p>Many Node.js Dockerfiles start with <code>node:20-alpine</code> because the image is small. The problem is that Alpine uses musl libc, which often causes native Node tools and Next.js compilers to crash when running inside QEMU emulation.</p>
+<p>Changing the base image to <code>node:20-bookworm-slim</code> fixed the crash immediately. The image is slightly larger, but it is far more stable for production builds.</p>
+
+<h3 class="text-white mt-8 mb-2 uppercase tracking-wider">2. Use Native ARM Runners in GitHub Actions</h3>
+<p>Even when QEMU works, cross-compiling an ARM image on an x86 machine is very slow. GitHub now offers native ARM runners (<code>ubuntu-24.04-arm</code>).</p>
+<p>By switching our workflow to <code>ubuntu-24.04-arm</code> and turning on GitHub Actions cache, we removed QEMU completely. Build times dropped sharply, and the builds became predictable.</p>
+
+<h3 class="text-white mt-8 mb-2 uppercase tracking-wider">3. Push to GHCR and Pull on the VPS</h3>
+<p>Instead of building Next.js directly on a small VPS (which can run out of RAM), our pipeline does this:</p>
+<ul class="list-disc pl-5 mt-2 space-y-2 mb-4">
+  <li>Build the ARM64 Docker image on GitHub Actions.</li>
+  <li>Push the finished image to GitHub Container Registry (GHCR).</li>
+  <li>SSH into the VPS, run <code>docker login</code>, pull the new image, and restart with <code>docker compose</code>.</li>
+</ul>
+
+<p class="mt-8 pt-8 border-t border-neutral-900">If you deploy to an ARM VPS, skip QEMU emulation. Use a native ARM runner and a Debian slim base image to save hours of debugging.</p>
+    `
+  },
+  {
     id: "1",
     title: "It Works on My Machine",
     slug: "it-works-on-my-machine",

@@ -16,6 +16,70 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: "5",
+    title: "Breach Run",
+    slug: "breach-run",
+    tags: ["coding", "design"],
+    image: "/default.jpg",
+    link: "/detail/breach-run",
+    description:
+      "A 3D runner game built for Roblox using Luau. Players sprint through a lab corridor, dodge hazards, and use gear or sabotage items across fast-paced sectors.\n\nI built the game with software engineering habits: strict Luau typing checked in CI, procedural character animations (slide, jump, lean, stumble), custom runner VFX, and a full mobile HUD that respects phone screen safe areas.",
+    problem:
+      "Many Roblox games break on mobile screens due to bad HUD margins, and messy scripts make updates hard once the game grows.",
+    impact:
+      "Built a structured Luau codebase with strict type checks in CI, custom 3D lab textures, 17 custom HUD icons, and a responsive layout that fits cleanly on mobile screens.",
+    techStack: ["Luau", "Roblox Studio", "GitHub Actions (CI)"],
+    goals: [
+      "Create smooth runner gameplay with procedural animations and visual effects.",
+      "Keep the codebase clean using strict Luau types and automated CI checks.",
+      "Make the UI and HUD fit properly on all mobile screen sizes.",
+    ],
+  },
+  {
+    id: "6",
+    title: "Cek CASN",
+    slug: "cek-casn",
+    tags: ["coding", "design"],
+    image: "/default.jpg",
+    link: "/detail/cek-casn",
+    description:
+      "A web app to search and explore CASN Nasional 2026 job openings in Indonesia. Built with Next.js and TypeScript so applicants can filter positions quickly without dealing with slow government portals.\n\nThe interface focuses on simple filtering by region, clear filter labels, and small info popovers to explain confusing terms.",
+    problem:
+      "Finding CASN job openings is often frustrating because public portals are slow, hard to filter by region, and full of technical terms that confuse new applicants.",
+    impact:
+      "Made an open-source, easy-to-use explorer where users can filter CASN 2026 openings by region and understand requirements faster.",
+    techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    goals: [
+      "Make CASN 2026 opening data easy to search and filter by region.",
+      "Keep the UI simple with clear labels and helpful info popovers.",
+    ],
+    liveUrl: "https://github.com/wmprawiro/cek-casn",
+  },
+  {
+    id: "7",
+    title: "Ende Digital",
+    slug: "ende-digital",
+    tags: ["coding", "design"],
+    image: "/default.jpg",
+    link: "/detail/ende-digital",
+    description:
+      "A B2B software house website for Ende Digital, built from Figma designs using Next.js and Tailwind CSS. The site uses a clean layout with 3D glass visuals and canvas animations.\n\nFor deployment, the app runs inside Docker and builds automatically with GitHub Actions on a native ARM runner. Every push to the main branch sends a new image to GitHub Container Registry (GHCR) and updates the VPS automatically.",
+    problem:
+      "The company needed a modern website for B2B clients. On the infrastructure side, old Docker builds using QEMU were slow and often crashed before deployment.",
+    impact:
+      "Shipped a clean B2B company website with a fast, automatic CI/CD pipeline. Switching to native ARM builds fixed the crashes and made VPS updates take only a few minutes.",
+    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Docker", "GitHub Actions"],
+    integrations: [
+      "GitHub Container Registry (GHCR)",
+      "GitHub Actions (ubuntu-24.04-arm Runner)",
+    ],
+    goals: [
+      "Turn Figma designs into a responsive B2B website.",
+      "Build a stable Docker CI/CD pipeline that deploys straight to a VPS.",
+    ],
+    liveUrl: "https://ende.digital",
+  },
+  {
     id: "1",
     title: "Acomo",
     slug: "acomo",
@@ -56,6 +120,7 @@ export const projects: Project[] = [
     techStack: ["Next.js / React", "TypeScript", "Tailwind CSS", "PostgreSQL", "Docker", "Nginx (Reverse Proxy)", "Cloudflare"],
     integrations: [
       "Digiflazz API (Digital Product Fulfillment)",
+      "VCGamers API (Multi-Region Digital Goods)",
       "Duitku API (Automated Payment Gateway)",
     ],
     goals: [

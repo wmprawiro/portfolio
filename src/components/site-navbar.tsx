@@ -21,7 +21,7 @@ export function SiteNavbar() {
         <ul className="flex items-center gap-3 list-none m-0 p-0">
           <li>
             <a
-              href="/cv/Wahyu_Maulana_Prawiro_Engineer_On-Site_Profile.pdf"
+              href="/cv/Wahyu_Maulana_Prawiro_CV.pdf"
               download
               aria-label="Download CV (PDF)"
               className={`flex items-center gap-2 ${TYPOGRAPHY.monoSmallMuted} hover:text-white transition-colors`}
@@ -32,8 +32,8 @@ export function SiteNavbar() {
           </li>
           <li>
             <a
-              href="mailto:work@wmprawiro.dev"
-              aria-label="Send email to work@wmprawiro.dev"
+              href="mailto:wmprawiro@outlook.com"
+              aria-label="Send email to wmprawiro@outlook.com"
               className={`flex items-center gap-2 ${TYPOGRAPHY.monoSmallMuted} hover:text-white transition-colors`}
             >
               <ScrambleText text="EMAIL" />
