@@ -34,6 +34,7 @@ export const projects: Project[] = [
       "Keep the codebase clean using strict Luau types and automated CI checks.",
       "Make the UI and HUD fit properly on all mobile screen sizes.",
     ],
+    liveUrl: "https://www.roblox.com/share?code=a0a4ba6aa2cd8e42b77f2856b5398a71&type=ExperienceDetails&stamp=1797481280086",
   },
   {
     id: "6",
@@ -53,7 +54,7 @@ export const projects: Project[] = [
       "Make CASN 2026 opening data easy to search and filter by region.",
       "Keep the UI simple with clear labels and helpful info popovers.",
     ],
-    liveUrl: "https://github.com/wmprawiro/cek-casn",
+    liveUrl: "https://ende.digital/cek-casn",
   },
   {
     id: "7",
