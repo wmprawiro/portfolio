@@ -16,8 +16,30 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-noto-sans-mono), monospace;
+  font-family: var(--font-noto-sans-mono), var(--font-noto-sans-jp), monospace;
   overflow-x: hidden;
+}
+
+html[lang="ja"] body {
+  font-family: var(--font-noto-sans-jp), var(--font-noto-sans-mono), sans-serif;
+}
+
+ruby {
+  ruby-position: over;
+  ruby-align: center;
+}
+
+rt {
+  font-size: 0.6em;
+  color: #a3a3a3;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+html[lang="ja"] p,
+html[lang="ja"] li {
+  line-height: 2;
 }
 
 /* Focus indicator untuk keyboard navigation */

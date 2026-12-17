@@ -1,12 +1,20 @@
 import type { Metadata } from "next";
-import { Noto_Sans_Mono } from "next/font/google";
+import { Noto_Sans_Mono, Noto_Sans_JP } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/react";
+import { LanguageProvider } from "@/components/language-provider";
 import "./globals.css";
 
 const notoSansMono = Noto_Sans_Mono({
   variable: "--font-noto-sans-mono",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const notoSansJP = Noto_Sans_JP({
+  variable: "--font-noto-sans-jp",
+  weight: ["400", "500", "700"],
+  preload: false,
   display: "swap",
 });
 
@@ -73,7 +81,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body
-        className={`${notoSansMono.variable} antialiased bg-black text-white min-h-screen`}
+        className={`${notoSansMono.variable} ${notoSansJP.variable} antialiased bg-black text-white min-h-screen`}
       >
         <a
           href="#main-content"
@@ -81,7 +89,7 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

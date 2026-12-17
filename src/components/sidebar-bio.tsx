@@ -10,6 +10,8 @@ import {
 } from "lucide-react";
 import { TYPOGRAPHY, TRANSITIONS } from "@/lib/design-system";
 import { ScrambleText } from "@/components/ui/scramble-text";
+import { useLanguage, RubyText } from "@/components/language-provider";
+import { JA_UI } from "@/lib/i18n-ja";
 
 function CopyEmail() {
   const [copied, setCopied] = useState(false);
@@ -52,6 +54,8 @@ const socialLinks = [
 ];
 
 export function SidebarBio() {
+  const { lang } = useLanguage();
+
   return (
     <aside
       className="lg:sticky lg:top-0 lg:h-full w-full lg:max-w-[340px] p-6 lg:p-10 border-b lg:border-b-0 lg:border-l lg:border-r border-neutral-800 lg:overflow-y-auto"
@@ -64,7 +68,11 @@ export function SidebarBio() {
           </h1>
           <CopyEmail />
           <p className={`text-neutral-400 ${TYPOGRAPHY.body} leading-relaxed`}>
-            Product Engineer specializing in system analysis, end-to-end SDLC, and scalable architectures. I translate complex business needs into well-architected systems, with strong experience in the fintech sector.
+            {lang === "ja" ? (
+              <RubyText html={JA_UI.bio} />
+            ) : (
+              "Product Engineer specializing in system analysis, end-to-end SDLC, and scalable architectures. I translate complex business needs into well-architected systems, with strong experience in the fintech sector."
+            )}
           </p>
         </div>
 
